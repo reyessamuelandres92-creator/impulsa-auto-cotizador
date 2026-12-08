@@ -1,0 +1,54 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b46"><meta name="description" content="Cotizadores independientes de Impulsa Auto para Autofinanciera y Fonbienes."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png"><title>Impulsa Auto | Cotizadores separados</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--gold:#d5a83b;--bg:#f3f6fa;--ink:#182433;--muted:#687789;--line:#e1e7ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#102b46,#174d75);color:#fff;padding:21px 17px 24px;border-bottom:4px solid var(--gold)}header small{letter-spacing:2px;text-transform:uppercase;color:#d9e6f1}h1{margin:5px 0 2px;font-size:24px}header p{margin:0;color:#d7e4ee;font-size:13px}
+main{max-width:900px;margin:auto;padding:14px 12px 40px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px;box-shadow:0 3px 14px #19324b0a}h2{font-size:16px;margin:0 0 12px;color:var(--navy)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}.tab{padding:13px 8px;border:1px solid #cbd6e1;border-radius:11px;background:#fff;color:var(--navy);font-weight:800;font-size:14px}.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid #cfd8e2;border-radius:10px;padding:12px 10px;font:inherit;font-size:17px;color:var(--ink);background:#fff}
+.result{border:1px solid var(--line);border-radius:13px;padding:13px}.result h3{font-size:16px;color:var(--navy);margin:0}.sub,.muted{font-size:11px;color:var(--muted)}.hero{background:#edf4fa;border-radius:11px;padding:12px;margin:9px 0}.hero.gold{background:#f9f5e9;border:1px solid #efe2bd}.hero .label{font-size:11px;color:#526a80;font-weight:800}.hero .value{font-size:26px;line-height:1.2;font-weight:850;color:var(--navy);margin-top:3px}.hero.gold .value{color:#6e5011}.hero.initial{background:#eaf5ef;border:2px solid #78b58c;margin:12px 0}.hero.initial .label{color:#24643b}.hero.initial .value{color:#175b32;font-size:29px}
+.rows{display:grid;grid-template-columns:1fr auto;gap:7px 8px;font-size:12px;margin-top:10px}.rows div:nth-child(odd){color:var(--muted)}.rows div:nth-child(even){font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
+.status{font-size:12px;font-weight:650;padding:10px;border-radius:9px;background:#edf7f0;color:#24643b;margin-top:10px}.warn{background:#fff4e5;color:#89520b}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}table{border-collapse:collapse;width:100%;min-width:570px;font-size:11px}th,td{padding:8px 7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#edf3f8;color:var(--navy)}th:first-child,td:first-child{text-align:center}tr:last-child td{border-bottom:0}
+.note{font-size:11px;color:var(--muted);background:#f7f9fb;border-radius:9px;padding:10px;margin-top:10px}.actions{display:flex;gap:9px;flex-wrap:wrap}button.action{border:0;border-radius:10px;padding:12px 15px;background:var(--navy);color:#fff;font-weight:750;font-size:13px}.secondary{background:#e9eff5!important;color:var(--navy)!important}
+@media(max-width:600px){.panel{padding:13px}.hero .value{font-size:24px}}@media print{header{background:#fff;color:#000;border-bottom:2px solid #999}header p,header small{color:#333}.panel,.result{box-shadow:none;break-inside:avoid}.tabs,.actions{display:none}body{background:#fff}}
+</style></head><body><header><small>Herramienta comercial</small><h1>IMPULSA AUTO</h1><p>Cotizadores independientes · Autofinanciera / Fonbienes</p></header>
+<main>
+<section class="panel"><h2>Selecciona el cotizador</h2><div class="tabs"><button class="tab active" id="tabAuto" onclick="setEntity('auto')">Autofinanciera</button><button class="tab" id="tabFon" onclick="setEntity('fon')">Fonbienes</button></div><div class="muted" id="entityDesc">Cotizador con las condiciones de Autofinanciera según tu tabla.</div></section>
+<section class="panel"><h2>Datos de la solicitud</h2><div class="grid"><div class="field"><label for="monto">Monto solicitado (COP)</label><input id="monto" type="number" min="1" step="100000" value="85000000"></div><div class="field"><label for="tipo">Tipo de vehículo</label><select id="tipo"><option value="nuevo">Nuevo</option><option value="usado">Usado</option></select></div></div><div id="status" class="status"></div><div class="note">Solo ingresa el monto y selecciona nuevo o usado. Este cotizador aplica exclusivamente las tarifas de la entidad seleccionada.</div></section>
+<section class="panel"><h2>Resultado de la cotización</h2><div id="result"></div></section>
+<section class="panel"><h2>Amortización mes a mes</h2><div id="schedule"></div></section>
+<section class="panel"><h2>Acciones</h2><div class="actions"><button class="action" onclick="window.print()">Imprimir / Guardar PDF</button><button class="action secondary" onclick="resetForm()">Restablecer</button></div><div class="note">Instala esta aplicación desde Chrome usando el menú ⋮ → “Instalar aplicación” o “Agregar a pantalla principal”. Requiere estar publicada en una dirección HTTPS.</div></section>
+<div class="muted">IVA del 19%, igual que en la hoja de cotización original. La cuota bruta y el total se calculan con la administración mensual; también se informa la alternativa por administración del plazo. Confirma los valores con la liquidación oficial antes de ofrecer el plan.</div>
+</main>
+<script>
+const data={
+ auto:[
+ {type:'nuevo',min:55000000,max:89000000,months:90,monthly:0.222222,term:20,ins:4},
+ {type:'nuevo',min:90000000,max:500000000,months:72,monthly:0.208,term:15,ins:4},
+ {type:'usado',min:90000000,max:500000000,months:72,monthly:0.208,term:15,ins:4.2}
+ ],
+ fon:[
+ {type:'usado',min:47000000,max:89000000,months:78,monthly:0.2564102,term:20,ins:4.2},
+ {type:'nuevo',min:55000000,max:89000000,months:78,monthly:0.1923070,term:15,ins:4}
+ ]};
+let entity='auto';const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n||0);
+const percent=n=>Number(n).toLocaleString('es-CO',{maximumFractionDigits:6})+'%';
+function setEntity(e){entity=e;$('tabAuto').classList.toggle('active',e==='auto');$('tabFon').classList.toggle('active',e==='fon');$('entityDesc').textContent=e==='auto'?'Cotizador independiente con las condiciones de Autofinanciera.':'Cotizador independiente con las condiciones de Fonbienes.';render()}
+function calc(r,a){const tax=1.19,capital=a/r.months,admM=a*r.monthly/100*tax,admT=a*r.term/100*tax/r.months,fee=a*r.ins/100*tax,grossM=capital+admM,grossT=capital+admT;return{capital,admM,admT,fee,grossM,grossT,totalM:grossM*r.months+fee,totalT:grossT*r.months+fee,initial:grossM+fee}}
+function amort(r,a,c,mode){let bal=a,admin=mode==='monthly'?c.admM:c.admT,gross=mode==='monthly'?c.grossM:c.grossT,rows='';for(let m=1;m<=r.months;m++){bal=Math.max(0,bal-c.capital);rows+=`<tr><td>${m}</td><td>${money(gross)}</td><td>${money(c.capital)}</td><td>${money(admin)}</td><td>${money(bal)}</td></tr>`}return `<div class="tablewrap"><table><thead><tr><th>Mes</th><th>Cuota bruta</th><th>Capital</th><th>Administración</th><th>Saldo capital</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+function render(){const a=Number($('monto').value)||0,t=$('tipo').value,rate=(data[entity]||[]).find(r=>r.type===t&&a>=r.min&&a<=r.max);
+ $('status').className='status'+(rate?'':' warn');
+ $('status').textContent=rate?`Tarifa encontrada: ${rate.months} meses · monto permitido ${money(rate.min)} a ${money(rate.max)}.`:`No existe una tarifa ${t==='nuevo'?'para vehículo nuevo':'para vehículo usado'} de ${money(a)} en la tabla de ${entity==='auto'?'Autofinanciera':'Fonbienes'}.`;
+ if(!a||!rate){$('result').innerHTML='<div class="muted">No hay cotización disponible con esta combinación. Ajusta el monto o el tipo de vehículo.</div>';$('schedule').innerHTML='';return}
+ const c=calc(rate,a);$('result').innerHTML=`<article class="result"><h3>${entity==='auto'?'Autofinanciera':'Fonbienes'}</h3><div class="sub">${t==='nuevo'?'Vehículo nuevo':'Vehículo usado'} · Plazo ${rate.months} meses</div>
+ <div class="hero"><div class="label">CUOTA BRUTA MENSUAL · ADMINISTRACIÓN MENSUAL</div><div class="value">${money(c.grossM)}</div></div>
+ <div class="hero initial"><div class="label">CUOTA INICIAL · INSCRIPCIÓN + PRIMERA CUOTA BRUTA</div><div class="value">${money(c.initial)}</div><div class="sub">Este es el valor que se paga al inicio del plan.</div></div>
+ <div class="hero gold"><div class="label">TOTAL PAGADO AL FINALIZAR EL PLAN</div><div class="value">${money(c.totalM)}</div></div>
+ <div class="rows"><div>Valor solicitado</div><div>${money(a)}</div><div>Plazo</div><div>${rate.months} meses</div><div>Inscripción (${percent(rate.ins)}) con IVA</div><div>${money(c.fee)}</div><div>Cuota inicial (inscripción + primera cuota bruta)</div><div>${money(c.initial)}</div><div>Capital mensual</div><div>${money(c.capital)}</div><div>Administración mensual (${percent(rate.monthly)}) con IVA</div><div>${money(c.admM)}</div><div>Administración por plazo (${percent(rate.term)}) con IVA / mes</div><div>${money(c.admT)}</div><div>Cuota bruta con administración por plazo</div><div>${money(c.grossT)}</div><div>Total final con administración por plazo</div><div>${money(c.totalT)}</div></div></article>`;
+ $('schedule').innerHTML=`<div class="muted">Inscripción inicial: ${money(c.fee)}. La tabla siguiente refleja la modalidad de administración mensual, que es la utilizada en la cuota bruta principal.</div>${amort(rate,a,c,'monthly')}`;
+}
+function resetForm(){$('monto').value='85000000';$('tipo').value='nuevo';render()}
+$('monto').addEventListener('input',render);$('tipo').addEventListener('change',render);render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>

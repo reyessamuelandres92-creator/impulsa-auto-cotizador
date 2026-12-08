@@ -1,0 +1,7 @@
+IMPULSA AUTO - APP INSTALABLE
+
+Este paquete contiene el cotizador actualizado con Autofinanciera y Fonbienes, cuota inicial destacada y soporte PWA.
+
+IMPORTANTE: para instalarlo como aplicación en Android debe publicarse en un alojamiento HTTPS (por ejemplo, Netlify). Abrir el HTML directamente desde Descargas no permite instalar una PWA.
+
+Después de publicarlo, abre la dirección HTTPS en Google Chrome, toca ⋮ y elige “Instalar aplicación” o “Agregar a pantalla principal”.
